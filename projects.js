@@ -3,6 +3,16 @@
 // projects.html shows this whole list.
 var projects = [
   {
+    name: "Round",
+    live: "https://shared-table-b46f.web.app",
+    source: "https://github.com/RoboJock/table",
+    image: "images/table.png?v=3",
+    alt: "Round home page, with a round table and a sign-in button.",
+    stack: "Next.js · React · TypeScript · Firebase",
+    summary: "A table for a small group. Open one, or join with a code. Invite people by email or by that code.",
+    detail: "You sign in with an email and a password before you sit down. The room stays in sync for the people at the table."
+  },
+  {
     name: "Armarium",
     live: "https://reading-shelf-2617.web.app",
     source: "https://github.com/RoboJock/shelf",
