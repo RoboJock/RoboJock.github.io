@@ -3,6 +3,16 @@
 // projects.html shows this whole list.
 var projects = [
   {
+    name: "Atlys",
+    live: "https://harbor-1ac.pages.dev",
+    source: "https://github.com/RoboJock/harbor",
+    image: "images/atlys.png?v=4",
+    alt: "Atlys home page, with a search box for an API and the line that it is a one-stop shop for publicly available APIs.",
+    stack: "Next.js · Cloudflare Pages",
+    summary: "A public directory of free and paid APIs. Search by name or category, then filter by price, sign-in, and connection.",
+    detail: "Price is Free, Free+, or Paid. Sign-in is no key, an API key, or OAuth, and connection is HTTPS or CORS. A random picker, a tutorial, and an FAQ are there too."
+  },
+  {
     name: "Round",
     live: "https://shared-table-b46f.web.app",
     source: "https://github.com/RoboJock/table",
