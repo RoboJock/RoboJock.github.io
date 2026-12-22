@@ -9,8 +9,9 @@ var projects = [
     image: "images/terraview.png",
     alt: "Terraview world map, with search on the left and the continents labeled.",
     stack: "Next.js · React · TypeScript · Cloudflare",
-    summary: "A world map in the browser. Click a country for weather and headlines, or search an address. Zoom in for states, cities, and streets.",
-    detail: "Terrain shows the land's highs and lows. Day and night follow the clock. No account is needed."
+    summary: "An interactive map. From a global view, down to a street view.",
+    detail: "Includes Weather and News information for any location. Pick a location on the map, find your own location, or even have a random one picked for you.",
+    extra: "It even includes a topographical view toggle, and a location guessing minigame."
   },
   {
     name: "Atlys",
@@ -19,8 +20,9 @@ var projects = [
     image: "images/atlys.png?v=4",
     alt: "Atlys home page, with a search box for an API and the line that it is a one-stop shop for publicly available APIs.",
     stack: "Next.js · Cloudflare Pages",
-    summary: "A public directory of free and paid APIs. Search by name or category, then filter by price, sign-in, and connection.",
-    detail: "Price is Free, Free+, or Paid. Sign-in is no key, an API key, or OAuth, and connection is HTTPS or CORS. A random picker, a tutorial, and an FAQ are there too."
+    summary: "A public directory of free and paid APIs. Search by name or category, or try your luck for a random one. You can even filter the listed APIs by your price range.",
+    detail: "The APIs listed range from Free, Free+, or Paid tiers. Sign-in is filtered by No key, API key, or OAuth. Connection type is sorted by HTTPS or CORS.",
+    extra: "Not sure what to look for? Click on the die for a random API. If you are just learning about APIs and aren't sure how to use them, there is also a Tutorial and FAQ page."
   },
   {
     name: "Round",
@@ -29,8 +31,8 @@ var projects = [
     image: "images/table.png?v=3",
     alt: "Round home page, with a round table and a sign-in button.",
     stack: "Next.js · React · TypeScript · Firebase",
-    summary: "A table for a small group. Open one, or join with a code. Invite people by email or by that code.",
-    detail: "You sign in with an email and a password before you sit down. The room stays in sync for the people at the table."
+    summary: "Host a table for you and your group. Host it to anyone, or keep it private with a join code or an invitation email.",
+    detail: "For security reasons an account must be created to host or join a table. All table actions are kept synced for everyone."
   },
   {
     name: "Armarium",

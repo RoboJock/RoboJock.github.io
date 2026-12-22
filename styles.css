@@ -139,6 +139,11 @@ h1 {
   font-size: 1.15rem;
 }
 
+.lede a {
+  color: var(--ink);
+  text-decoration: underline;
+}
+
 .work { padding: 3.5rem 0 1rem; }
 
 h2 {

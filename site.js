@@ -49,6 +49,11 @@
       body.appendChild(title);
       body.appendChild(summary);
       body.appendChild(detail);
+      if (project.extra) {
+        var extra = document.createElement("p");
+        extra.textContent = project.extra;
+        body.appendChild(extra);
+      }
       body.appendChild(links);
       article.appendChild(shot);
       article.appendChild(body);
