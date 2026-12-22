@@ -3,6 +3,16 @@
 // projects.html shows this whole list.
 var projects = [
   {
+    name: "Terraview",
+    live: "https://world-map.jaden-eure.workers.dev",
+    source: "https://github.com/RoboJock/world-map",
+    image: "images/terraview.png",
+    alt: "Terraview world map, with search on the left and the continents labeled.",
+    stack: "Next.js · React · TypeScript · Cloudflare",
+    summary: "A world map in the browser. Click a country for weather and headlines, or search an address. Zoom in for states, cities, and streets.",
+    detail: "Terrain shows the land's highs and lows. Day and night follow the clock. No account is needed."
+  },
+  {
     name: "Atlys",
     live: "https://harbor-1ac.pages.dev",
     source: "https://github.com/RoboJock/harbor",
