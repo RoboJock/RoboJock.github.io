@@ -6,7 +6,7 @@
   <title>Other projects — Jaden Eure</title>
   <meta name="description" content="Every public app by Jaden Eure, including the three newest on the front page.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=5">
+  <link rel="stylesheet" href="styles.css?v=9">
   <script>
     try {
       var theme = localStorage.getItem("portfolio-theme");
@@ -46,14 +46,42 @@
     <section class="intro">
       <p class="kicker">Public apps</p>
       <h1>Other projects</h1>
-      <p class="lede">Every public app, newest first, including the three on the front page.</p>
+      <p class="lede">Every public app, including the three on the front page.</p>
     </section>
 
     <section class="work" aria-label="All public projects">
-      <div class="project-list" data-projects="all"></div>
+      <div class="sort-bar">
+        <span class="sort-label" id="sort-label">Sort by</span>
+        <div class="sort-menu">
+          <button type="button" class="sort-trigger" id="project-sort" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="sort-label project-sort">
+            <span data-sort-value>Newest</span>
+            <svg class="sort-chevron" viewBox="0 0 12 8" aria-hidden="true">
+              <path d="M1.2 1.4 6 6.2l4.8-4.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+          <ul class="sort-list" role="listbox" aria-labelledby="sort-label" hidden>
+            <li role="option" data-sort="new" aria-selected="true">Newest</li>
+            <li role="option" data-sort="old" aria-selected="false">Oldest</li>
+            <li role="option" data-sort="az" aria-selected="false">Name A–Z</li>
+            <li role="option" data-sort="za" aria-selected="false">Name Z–A</li>
+          </ul>
+        </div>
+      </div>
+      <div class="project-list project-grid" data-projects="all"></div>
     </section>
   </main>
+  <dialog class="project-dialog" id="project-dialog" aria-labelledby="project-dialog-title">
+    <button type="button" class="dialog-close" aria-label="Close">Close</button>
+    <div class="shot" data-dialog-shot></div>
+    <p class="kicker" data-dialog-stack></p>
+    <h2 id="project-dialog-title" data-dialog-name></h2>
+    <div class="dialog-copy" data-dialog-copy></div>
+    <div class="links">
+      <a class="button" data-dialog-live href="#">Open the app</a>
+      <a data-dialog-source href="#">Source</a>
+    </div>
+  </dialog>
   <script src="projects.js?v=7"></script>
-  <script src="site.js?v=4"></script>
+  <script src="site.js?v=8"></script>
 </body>
 </html>
