@@ -156,36 +156,21 @@ h1 {
 
 .sort-label {
   margin: 0;
-  color: var(--accent);
-  font-size: 0.72rem;
-  font-weight: 650;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  color: var(--muted);
+  font-size: 0.88rem;
 }
 
-.sort-options {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.35rem;
-}
-
-.sort-options button {
+.sort-select {
   margin: 0;
-  padding: 0.28rem 0.62rem;
+  padding: 0.32rem 1.8rem 0.32rem 0.65rem;
   border: 1px solid var(--accent);
-  border-radius: 999px;
-  background: var(--card);
+  border-radius: 8px;
+  background: var(--field);
   color: var(--ink);
   font: inherit;
-  font-size: 0.78rem;
+  font-size: 0.88rem;
   line-height: 1.2;
   cursor: pointer;
-}
-
-.sort-options button:hover,
-.sort-options button[aria-pressed="true"] {
-  background: var(--accent);
-  color: var(--accent-ink);
 }
 
 h2 {

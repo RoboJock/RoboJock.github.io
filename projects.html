@@ -6,7 +6,7 @@
   <title>Other projects — Jaden Eure</title>
   <meta name="description" content="Every public app by Jaden Eure, including the three newest on the front page.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=6">
+  <link rel="stylesheet" href="styles.css?v=7">
   <script>
     try {
       var theme = localStorage.getItem("portfolio-theme");
@@ -51,18 +51,18 @@
 
     <section class="work" aria-label="All public projects">
       <div class="sort-bar">
-        <p class="sort-label" id="sort-label">Sort</p>
-        <div class="sort-options" role="group" aria-labelledby="sort-label">
-          <button type="button" data-sort="new" aria-pressed="true">New</button>
-          <button type="button" data-sort="old" aria-pressed="false">Old</button>
-          <button type="button" data-sort="az" aria-pressed="false">ABC ascending</button>
-          <button type="button" data-sort="za" aria-pressed="false">ABC descending</button>
-        </div>
+        <label class="sort-label" for="project-sort">Sort by</label>
+        <select id="project-sort" class="sort-select">
+          <option value="new" selected>Newest</option>
+          <option value="old">Oldest</option>
+          <option value="az">Name A–Z</option>
+          <option value="za">Name Z–A</option>
+        </select>
       </div>
       <div class="project-list" data-projects="all"></div>
     </section>
   </main>
   <script src="projects.js?v=7"></script>
-  <script src="site.js?v=5"></script>
+  <script src="site.js?v=6"></script>
 </body>
 </html>

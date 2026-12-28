@@ -73,19 +73,15 @@
   var list = document.querySelector("[data-projects]");
   if (list && window.projects) {
     var count = list.getAttribute("data-projects");
-    var sortButtons = document.querySelectorAll("[data-sort]");
-    if (count === "all" && sortButtons.length) {
+    var sortSelect = document.querySelector("#project-sort");
+    if (count === "all" && sortSelect) {
       function applySort(order) {
         renderProjects(list, sortedProjects(order));
-        sortButtons.forEach(function (button) {
-          button.setAttribute("aria-pressed", button.getAttribute("data-sort") === order ? "true" : "false");
-        });
+        sortSelect.value = order;
       }
-      applySort("new");
-      sortButtons.forEach(function (button) {
-        button.addEventListener("click", function () {
-          applySort(button.getAttribute("data-sort"));
-        });
+      applySort(sortSelect.value || "new");
+      sortSelect.addEventListener("change", function () {
+        applySort(sortSelect.value);
       });
     } else {
       var items = count === "all" ? projects : projects.slice(0, Number(count) || 3);
