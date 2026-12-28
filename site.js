@@ -10,8 +10,8 @@
     return items;
   }
 
-  function equalizeGrid(list) {
-    var cards = list.querySelectorAll(".project-tile");
+  function equalizeCards(list, selector) {
+    var cards = list.querySelectorAll(selector);
     if (!cards.length) return;
     cards.forEach(function (card) { card.style.height = ""; });
     var tallest = 0;
@@ -19,6 +19,19 @@
       tallest = Math.max(tallest, card.offsetHeight);
     });
     cards.forEach(function (card) { card.style.height = tallest + "px"; });
+  }
+
+  function equalizeGrid(list) {
+    equalizeCards(list, ".project-tile");
+  }
+
+  function watchCardHeights(list, equalize) {
+    equalize();
+    window.addEventListener("resize", equalize);
+    window.addEventListener("load", equalize);
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(equalize);
+    }
   }
 
   function openProjectDialog(project) {
@@ -188,15 +201,14 @@
       document.addEventListener("keydown", function (event) {
         if (event.key === "Escape") setMenuOpen(false);
       });
-      window.addEventListener("resize", function () { equalizeGrid(list); });
-      window.addEventListener("load", function () { equalizeGrid(list); });
-      if (document.fonts && document.fonts.ready) {
-        document.fonts.ready.then(function () { equalizeGrid(list); });
-      }
+      watchCardHeights(list, function () { equalizeGrid(list); });
     } else {
       var items = count === "all" ? projects : projects.slice(0, Number(count) || 3);
       if (count === "all") renderGridProjects(list, items);
-      else renderProjects(list, items);
+      else {
+        renderProjects(list, items);
+        watchCardHeights(list, function () { equalizeCards(list, ".project"); });
+      }
     }
   }
 
