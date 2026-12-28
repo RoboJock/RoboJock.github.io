@@ -59,6 +59,28 @@
       article.appendChild(body);
       list.appendChild(article);
     });
+
+    function equalizeProjects() {
+      var cards = list.querySelectorAll(".project");
+      if (!cards.length) return;
+      cards.forEach(function (card) {
+        card.style.height = "";
+      });
+      var tallest = 0;
+      cards.forEach(function (card) {
+        tallest = Math.max(tallest, card.getBoundingClientRect().height);
+      });
+      cards.forEach(function (card) {
+        card.style.height = tallest + "px";
+      });
+    }
+
+    equalizeProjects();
+    window.addEventListener("resize", equalizeProjects);
+    window.addEventListener("load", equalizeProjects);
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(equalizeProjects);
+    }
   }
 
   var themeToggle = document.querySelector(".theme-toggle");
