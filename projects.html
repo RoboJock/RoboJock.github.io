@@ -6,7 +6,7 @@
   <title>Other projects — Jaden Eure</title>
   <meta name="description" content="Every public app by Jaden Eure, including the three newest on the front page.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=7">
+  <link rel="stylesheet" href="styles.css?v=8">
   <script>
     try {
       var theme = localStorage.getItem("portfolio-theme");
@@ -51,18 +51,26 @@
 
     <section class="work" aria-label="All public projects">
       <div class="sort-bar">
-        <label class="sort-label" for="project-sort">Sort by</label>
-        <select id="project-sort" class="sort-select">
-          <option value="new" selected>Newest</option>
-          <option value="old">Oldest</option>
-          <option value="az">Name A–Z</option>
-          <option value="za">Name Z–A</option>
-        </select>
+        <span class="sort-label" id="sort-label">Sort by</span>
+        <div class="sort-menu">
+          <button type="button" class="sort-trigger" id="project-sort" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="sort-label project-sort">
+            <span data-sort-value>Newest</span>
+            <svg class="sort-chevron" viewBox="0 0 12 8" aria-hidden="true">
+              <path d="M1.2 1.4 6 6.2l4.8-4.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+          <ul class="sort-list" role="listbox" aria-labelledby="sort-label" hidden>
+            <li role="option" data-sort="new" aria-selected="true">Newest</li>
+            <li role="option" data-sort="old" aria-selected="false">Oldest</li>
+            <li role="option" data-sort="az" aria-selected="false">Name A–Z</li>
+            <li role="option" data-sort="za" aria-selected="false">Name Z–A</li>
+          </ul>
+        </div>
       </div>
       <div class="project-list" data-projects="all"></div>
     </section>
   </main>
   <script src="projects.js?v=7"></script>
-  <script src="site.js?v=6"></script>
+  <script src="site.js?v=7"></script>
 </body>
 </html>

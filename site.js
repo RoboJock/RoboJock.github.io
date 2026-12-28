@@ -73,15 +73,42 @@
   var list = document.querySelector("[data-projects]");
   if (list && window.projects) {
     var count = list.getAttribute("data-projects");
-    var sortSelect = document.querySelector("#project-sort");
-    if (count === "all" && sortSelect) {
+    var sortTrigger = document.querySelector("#project-sort");
+    var sortList = document.querySelector(".sort-list");
+    var sortValue = document.querySelector("[data-sort-value]");
+    if (count === "all" && sortTrigger && sortList && sortValue) {
+      var sortOptions = sortList.querySelectorAll("[data-sort]");
+
+      function setMenuOpen(open) {
+        sortList.hidden = !open;
+        sortTrigger.setAttribute("aria-expanded", open ? "true" : "false");
+      }
+
       function applySort(order) {
         renderProjects(list, sortedProjects(order));
-        sortSelect.value = order;
+        sortOptions.forEach(function (option) {
+          var selected = option.getAttribute("data-sort") === order;
+          option.setAttribute("aria-selected", selected ? "true" : "false");
+          if (selected) sortValue.textContent = option.textContent;
+        });
       }
-      applySort(sortSelect.value || "new");
-      sortSelect.addEventListener("change", function () {
-        applySort(sortSelect.value);
+
+      applySort("new");
+      sortTrigger.addEventListener("click", function () {
+        setMenuOpen(sortList.hidden);
+      });
+      sortOptions.forEach(function (option) {
+        option.addEventListener("click", function () {
+          applySort(option.getAttribute("data-sort"));
+          setMenuOpen(false);
+          sortTrigger.focus();
+        });
+      });
+      document.addEventListener("click", function (event) {
+        if (!event.target.closest(".sort-menu")) setMenuOpen(false);
+      });
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") setMenuOpen(false);
       });
     } else {
       var items = count === "all" ? projects : projects.slice(0, Number(count) || 3);

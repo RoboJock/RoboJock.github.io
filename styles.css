@@ -160,17 +160,78 @@ h1 {
   font-size: 0.88rem;
 }
 
-.sort-select {
+.sort-menu {
+  position: relative;
+}
+
+.sort-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.7rem;
+  min-width: 8.4rem;
   margin: 0;
-  padding: 0.32rem 1.8rem 0.32rem 0.65rem;
-  border: 1px solid var(--accent);
-  border-radius: 8px;
-  background: var(--field);
+  padding: 0.38rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--card);
   color: var(--ink);
   font: inherit;
   font-size: 0.88rem;
   line-height: 1.2;
   cursor: pointer;
+}
+
+.sort-trigger:focus {
+  outline: none;
+}
+
+.sort-trigger:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.sort-trigger[aria-expanded="true"] {
+  border-color: var(--accent);
+}
+
+.sort-chevron {
+  width: 0.7rem;
+  height: 0.48rem;
+  color: var(--muted);
+}
+
+.sort-trigger[aria-expanded="true"] .sort-chevron {
+  transform: rotate(180deg);
+}
+
+.sort-list {
+  position: absolute;
+  top: calc(100% + 0.35rem);
+  left: 0;
+  z-index: 4;
+  min-width: 100%;
+  margin: 0;
+  padding: 0.3rem;
+  list-style: none;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+}
+
+.sort-list [role="option"] {
+  padding: 0.38rem 0.6rem;
+  border-radius: 8px;
+  color: var(--ink);
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+
+.sort-list [role="option"]:hover,
+.sort-list [role="option"][aria-selected="true"] {
+  background: var(--accent);
+  color: var(--accent-ink);
 }
 
 h2 {
