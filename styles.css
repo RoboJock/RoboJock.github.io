@@ -258,6 +258,20 @@ h2 {
 
 .project-list:not(.project-grid) .project:nth-child(even) .shot { order: 2; }
 
+.project-list:not(.project-grid) .project {
+  align-items: stretch;
+}
+
+.project-list:not(.project-grid) .project .shot {
+  align-self: center;
+}
+
+.project-list:not(.project-grid) .project-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
 .project-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
