@@ -1,8 +1,17 @@
 (function () {
-  var list = document.querySelector("[data-projects]");
-  if (list && window.projects) {
-    var count = list.getAttribute("data-projects");
-    var items = count === "all" ? projects : projects.slice(0, Number(count) || 3);
+  function sortedProjects(order) {
+    var items = projects.slice();
+    if (order === "old") items.reverse();
+    else if (order === "az") {
+      items.sort(function (a, b) { return a.name.localeCompare(b.name); });
+    } else if (order === "za") {
+      items.sort(function (a, b) { return b.name.localeCompare(a.name); });
+    }
+    return items;
+  }
+
+  function renderProjects(list, items) {
+    list.replaceChildren();
     items.forEach(function (project) {
       var article = document.createElement("article");
       article.className = "project";
@@ -59,6 +68,29 @@
       article.appendChild(body);
       list.appendChild(article);
     });
+  }
+
+  var list = document.querySelector("[data-projects]");
+  if (list && window.projects) {
+    var count = list.getAttribute("data-projects");
+    var sortButtons = document.querySelectorAll("[data-sort]");
+    if (count === "all" && sortButtons.length) {
+      function applySort(order) {
+        renderProjects(list, sortedProjects(order));
+        sortButtons.forEach(function (button) {
+          button.setAttribute("aria-pressed", button.getAttribute("data-sort") === order ? "true" : "false");
+        });
+      }
+      applySort("new");
+      sortButtons.forEach(function (button) {
+        button.addEventListener("click", function () {
+          applySort(button.getAttribute("data-sort"));
+        });
+      });
+    } else {
+      var items = count === "all" ? projects : projects.slice(0, Number(count) || 3);
+      renderProjects(list, items);
+    }
   }
 
   var themeToggle = document.querySelector(".theme-toggle");
