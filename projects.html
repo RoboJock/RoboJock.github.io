@@ -6,7 +6,7 @@
   <title>Other projects — Jaden Eure</title>
   <meta name="description" content="Every public app by Jaden Eure, including the three newest on the front page.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=8">
+  <link rel="stylesheet" href="styles.css?v=9">
   <script>
     try {
       var theme = localStorage.getItem("portfolio-theme");
@@ -67,10 +67,21 @@
           </ul>
         </div>
       </div>
-      <div class="project-list" data-projects="all"></div>
+      <div class="project-list project-grid" data-projects="all"></div>
     </section>
   </main>
+  <dialog class="project-dialog" id="project-dialog" aria-labelledby="project-dialog-title">
+    <button type="button" class="dialog-close" aria-label="Close">Close</button>
+    <div class="shot" data-dialog-shot></div>
+    <p class="kicker" data-dialog-stack></p>
+    <h2 id="project-dialog-title" data-dialog-name></h2>
+    <div class="dialog-copy" data-dialog-copy></div>
+    <div class="links">
+      <a class="button" data-dialog-live href="#">Open the app</a>
+      <a data-dialog-source href="#">Source</a>
+    </div>
+  </dialog>
   <script src="projects.js?v=7"></script>
-  <script src="site.js?v=7"></script>
+  <script src="site.js?v=8"></script>
 </body>
 </html>
