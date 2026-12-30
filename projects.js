@@ -32,7 +32,8 @@ var projects = [
     alt: "Round home page, with a round table and a sign-in button.",
     stack: "Next.js · React · TypeScript · Firebase",
     summary: "Host a table for you and your group. Host it to anyone, or keep it private with a join code or an invitation email.",
-    detail: "For security reasons an account must be created to host or join a table. All table actions are kept synced for everyone."
+    detail: "For security reasons an account must be created to host or join a table. All table actions are kept synced for everyone.",
+    extra: "You choose the seat count, and whether the table is invite only or first come, first serve. After that the room keeps up with everyone. Chat is right there, along with who is here and a short history of joins and leaves. Anyone at the table can also send a quick email reminder."
   },
   {
     name: "Armarium",
