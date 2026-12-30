@@ -20,7 +20,7 @@ var projects = [
     image: "images/atlys.png?v=5",
     alt: "Atlys home page, with a search box for an API and the line that it is a one-stop shop for publicly available APIs.",
     stack: "Next.js · Cloudflare Pages",
-    summary: "A public directory of free and paid APIs. Search by name or category, or try your luck for a random one. You can even filter the listed APIs by your price range.",
+    summary: "Your one-stop shop for all publicly available APIs. Search by name or category, or try your luck for a random one. You can even filter the listed APIs by your price range.",
     detail: "The APIs listed range from Free, Free+, or Paid tiers. Sign-in is filtered by No key, API key, or OAuth. Connection type is sorted by HTTPS or CORS.",
     extra: "Not sure what to look for? Click on the die for a random API. If you are just learning about APIs and aren't sure how to use them, there is also a Tutorial and FAQ page."
   },
